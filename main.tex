@@ -1,0 +1,155 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+
+\title[First meetings in the Brownian net]{First meetings of paths in the Brownian net are locally finite}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Consider the paths of the standard Brownian net that start on the line $\{t=0\}$, and record a space-time point $(x,t)$ with $t>0$ whenever two of these paths meet at $(x,t)$ after being strictly ordered on $(0,t)$. Schertzer, Sun and Swart conjectured that the set of such first meeting points is almost surely locally finite in $\R\times(0,\infty)$. We prove this. On the stationary backbone of the net we compute the intensity of first meetings after a fixed time $a$ exactly: it is $4\Psi(t-a)\,dx\,dt$, where $\Psi(s)=e^{-s}/\sqrt{\pi s}+2\Phi(\sqrt{2s})$. The finiteness statement is then carried to paths from time zero by the local absolute continuity of the net with respect to its backbone above time zero, together with a barrier argument that confines every witness to one compact box.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Brownian net, introduced by Sun and Swart~\cite{SS08} and independently by Newman, Ravishankar and Schertzer~\cite{NRS10}, is a family of one-dimensional space-time paths that branch and coalesce. It contains the left-most and right-most Brownian webs, whose paths are Brownian motions with drifts $-1$ and $+1$ in the standard normalization, and every net path is squeezed between left-most and right-most paths. Schertzer, Sun and Swart classified the special points of the net~\cite{SSS09}, and in their survey~\cite{SSS17} collected a list of open problems.
+
+One of these concerns the genealogy of a population started on a whole line. Let $\mathcal N_0$ be the set of net paths that start at time $0$. Call $(x,t)$, $t>0$, a \emph{first meeting point} if there are $\pi_1,\pi_2\in\mathcal N_0$ with $\pi_1(t)=\pi_2(t)=x$ and $\pi_1(s)<\pi_2(s)$ for all $s\in(0,t)$. Read backwards in time, a first meeting point of paths from neighbouring starting points is a potential most recent common ancestor of those points. Schertzer, Sun and Swart~\cite[Conjecture~8.3]{SSS17}\footnote{In~\cite{SSS17} the starting set is written $\{0\}\times\R$ in $(x,t)$ coordinates; the surrounding text there (paths $\pi_{(x,0)}$, individuals living at time zero, the order condition on $(0,t)$) shows that the time-zero line is meant, and this is the reading used here.} conjectured that the first meeting points form an almost surely locally finite subset of $\R\times(0,\infty)$.
+
+\begin{theorem}\label{thm:main}
+Almost surely, every compact subset of $\R\times(0,\infty)$ contains only finitely many first meeting points of paths in $\mathcal N_0$.
+\end{theorem}
+
+In words: in any bounded window of space and time away from the starting line, only finitely many pairs of lineages started on that line merge for the first time.
+
+The proof has two steps. The first is an exact computation on the backbone of the net, the set of paths started at time $-\infty$, which is stationary in time. There, first meetings after a fixed time $a$ are the time reversal of the relevant separation points of~\cite{SSS09}, whose density is known, and we obtain an explicit intensity (Theorem~\ref{thm:backbone}). The second step transfers almost sure finiteness to $\mathcal N_0$. On boxes strictly above time zero the image of $\mathcal N_0$ and the backbone have mutually absolutely continuous laws~\cite[(3.3)]{SSS09}; the remaining issue is that a witness pair for a meeting in a fixed box may a priori come from far away, and this is ruled out by left-most and right-most barrier paths. The argument gives almost sure finiteness only; we do not determine the expected number of first meeting points of $\mathcal N_0$ in a box.
+
+\section{Setting}
+
+We use the standard Brownian net $\mathcal N$ of~\cite{SS08}, with left-most web $\mathcal W^{l}$ and right-most web $\mathcal W^{r}$ of drifts $-1$ and $+1$. For a path $\pi$ we write $\sigma_\pi$ for its starting time. We use three facts.
+
+\begin{enumerate}
+\item[(F1)] \emph{Containment}~\cite[Proposition~1.8]{SS08}. If $\pi\in\mathcal N$, $l\in\mathcal W^l$, and $\pi(s)\ge l(s)$ for some $s>\sigma_\pi\vee\sigma_l$, then $\pi(u)\ge l(u)$ for all $u\ge s$; symmetrically for right-most paths from above.
+\item[(F2)] \emph{Image set property}~\cite[Proposition~1.13]{SS08}. Almost surely, for every $T\in[-\infty,\infty)$, a path with starting time $T$ whose graph lies in the image set of $\{\pi\in\mathcal N:\sigma_\pi=T\}$ belongs to $\mathcal N$. We use it with $T=-\infty$.
+\item[(F3)] \emph{Local absolute continuity}, proved as (3.3) within the proof of~\cite[Proposition~3.6]{SSS09}. Let $\mathcal B$ be the image of the backbone and $N_0$ the image of $\mathcal N_0$. For a compact box $K=[-m,m]\times[a,v]$ with $a>0$, the laws of $N_0\cap K$ and $\mathcal B\cap K$ are mutually absolutely continuous. Here $N_T$ in~\cite{SSS09} is the image set of $\{\pi:\sigma_\pi=T\}$, which for $T=0$ is $N_0$. We use only one direction, that a $\mathcal B$-null event is $N_0$-null; in the mixture representation in that proof this direction needs the positivity of the conditional probabilities only for $U=-\infty$, where the positions at the intermediate time form a Poisson process of intensity $2$~\cite[Proposition~1.15]{SS08} independent of the net afterwards, so the positivity is immediate.
+\end{enumerate}
+
+We also use the classification of special points of~\cite[Theorems~1.7, 1.11, 1.12 and Proposition~2.6]{SSS09}, and the density of relevant separation points~\cite[Proposition~2.9]{SSS09}. Following~\cite[Definition~2.3 and Lemma~2.8(i)]{SSS09}, a point $z=(x,s)$ with $S<s<U$ is an $(S,U)$-relevant separation point if some $\pi\in\mathcal N$ with $\sigma_\pi=S$ passes through $z$ and $z$ is the separation point of some $l\in\mathcal W^l$, $r\in\mathcal W^r$ with $\sigma_l,\sigma_r<s$ and $l<r$ on $(s,U)$. For a deterministic time $U$, the points $(x,s)$ with $s<U$ that are $(-\infty,U)$-relevant separation points have density $2\Psi(\infty)\Psi(U-s)\,dx\,ds$, where
+\[
+\Psi(s)=\frac{e^{-s}}{\sqrt{\pi s}}+2\Phi(\sqrt{2s}),\qquad \Psi(\infty)=2,
+\]
+and $\Phi$ is the standard normal distribution function. The backbone is invariant in law under time reversal~\cite[Proposition~1.15]{SS08}.
+
+\section{First meetings on the backbone}
+
+Fix a deterministic time $a$. Let $M_a$ be the set of points $(x,t)$, $t>a$, at which two backbone paths agree while being strictly ordered on $(a,t)$.
+
+\begin{theorem}\label{thm:backbone}
+The intensity of $M_a$ is $4\Psi(t-a)\,dx\,dt$. In particular $M_a\cap D$ is almost surely finite for every compact $D\subset\R\times(a,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Fix a deterministic $U$ and let $S_U$ be the set of backbone points $z=(x,s)$, $s<U$, through which two backbone paths pass and then stay strictly apart on $(s,U)$. We claim that $S_U$ is exactly the set of $(-\infty,U)$-relevant separation points.
+
+Let $z\in S_U$ with witnesses $\pi_1,\pi_2$. Both paths enter $z$ from strictly earlier times. Since they are strictly separated after $s$, they belong to distinct outgoing equivalence classes at $z$, as equivalence would require coincidences at times decreasing to $s$. In the classification of~\cite{SSS09}, points with no incoming paths are excluded, and at points whose type carries a left or right subscript every incoming net path continues in one outgoing class; the only type that lets incoming paths continue in two distinct outgoing classes is the separation type $(p,pp)_s$. (By~\cite[Theorems~1.7, 1.11(b),(c) and 1.12(b),(d)]{SSS09}, the relation of outgoing equivalence is an equivalence relation except at points of type $(o,lr)$, which have no incoming paths, and every type with incoming paths and two outgoing classes carries a subscript $l$ or $r$, except $(p,pp)_s$; the type labels of~\cite[Theorem~1.7]{SSS09} count classes of left-most and right-most paths, and by~\cite[Theorems~1.11(b),(c) and~1.12(b)]{SSS09} they coincide with the classes of net paths.) So $z$ is a separation point, and there are incoming left-most and right-most paths $l$ and $r$ that separate at $z$. Both entered before $s$. Applying (F1) at time $s$ to each witness, every witness lies between $l$ and $r$ afterwards, hence $l<r$ on $(s,U)$. The backbone path through $z$ gives access from $-\infty$, so $z$ is $(-\infty,U)$-relevant.
+
+Conversely, let $z$ be a $(-\infty,U)$-relevant separation point. A backbone path reaches $z$, and the incoming paths $l,r$ of~\cite[Lemma~2.8(i)]{SSS09}, which start before $s$, stay strictly apart on $(s,U)$. Hopping from the backbone prefix onto each of the two continuations at time $s$, which is strictly later than the starting time of every path involved, produces two backbone paths with the required separation~\cite[Proposition~1.4]{SS08} (see also~\cite[Theorem~1.12(d)]{SSS09} and~\cite[Proposition~3.15(i)]{SSS17}).
+
+Time reversal maps $M_a$ onto $S_{-a}$, with $t\mapsto -t$; a spatial reflection in the reversal convention only exchanges the labels of the witnesses. For Borel $A\subset\R^2$, $|M_a\cap A|$ and $|S_U\cap A|$ are universally measurable functionals of the backbone path set: the event $\{|M_a\cap A|\ge k\}$ is the projection of a Borel set, defined by membership in the path set (closed), meeting (closed), strict order (a $G_\delta$ condition) and distinct vertices in $A$ (Borel), and the same holds for $S_U$; so equality in law of the backbone and its reversal transfers their expectations. Since the backbone is invariant in law under reversal, the intensity of $M_a$ at $(x,t)$ equals that of $S_{-a}$ at $(x,-t)$, which is $2\Psi(\infty)\Psi(t-a)=4\Psi(t-a)$. The function $\Psi$ is bounded on $[\delta,\infty)$ for each $\delta>0$, so $\E|M_a\cap D|<\infty$ for compact $D\subset\R\times(a,\infty)$.
+\end{proof}
+
+\begin{remark}
+Integrating, the expected number of points of $M_a$ per unit length with $t-a\in[s_1,s_2]$ is $4(F(s_2)-F(s_1))$ with $F(s)=s+(s+\tfrac12)\operatorname{erf}(\sqrt s)+\sqrt{s/\pi}\,e^{-s}$, since $F'=\Psi$. Far from $a$ the rate approaches $4\Psi(\infty)=8$ per unit length and unit time. A short script in the repository checks this primitive against direct quadrature.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $D=[-L,L]\times[u,v]$ with $0<u<v$, and put $a=u/2$. Every compact subset of $\R\times(0,\infty)$ is covered by finitely many such boxes with $L,u,v$ rational, so it suffices to show, for each of these countably many boxes, that $D$ contains finitely many first meeting points almost surely.
+
+\emph{Localized counts.} For an integer $m>L$ let $K_m=[-m,m]\times[a,v]$. For a compact set $C\subset K_m$, let $V(C)$ be the set of $(x,t)\in D$ for which there are two continuous graphs in $C$ over $[a,t]$ that meet at $(x,t)$ and are strictly ordered on $(a,t)$. Then $V(C)$ depends only on $C$.
+
+Take $C=\mathcal B\cap K_m$. Each segment in the definition extends to a backbone path: precede it by a backbone path through its first point and follow it by a backbone path through its last point. The resulting continuous graph lies in $\mathcal B$, so by (F2) it is a backbone path. Therefore $V(\mathcal B\cap K_m)\subset M_a\cap D$, which is almost surely finite by Theorem~\ref{thm:backbone}.
+
+The event that $V(C)$ is infinite is universally measurable as a function of $C$: parametrize each pair of segments on $[0,1]$ by rescaling $[a,t]$; inclusion in $C$ and equality of endpoints are closed conditions, strict order on the open interval is a countable intersection of positive minimal gaps on compact subintervals, and "infinitely many distinct vertices" quantifies existentially over a sequence of vertices and witness pairs subject to these Borel conditions. The event is therefore analytic. By (F3), $V(N_0\cap K_m)$ is almost surely finite, simultaneously for all integers $m>L$.
+
+\emph{One box holds every witness.} For each integer $n$ let $l_n\in\mathcal W^l$ start at $(n,0)$ and $r_n\in\mathcal W^r$ start at $(-n,0)$. These are Brownian motions with drifts $-1$ and $+1$. By the Gaussian tail of the running maximum on $[0,v]$, the probabilities that $l_n$ comes down to $L$, or that $r_n$ comes up to $-L$, during $[0,v]$ are summable over $n>L+v+1$. By the Borel--Cantelli lemma, almost surely there is $n$ with $l_n>L$ and $r_n<-L$ on all of $[0,v]$.
+
+Let $\pi\in\mathcal N_0$ reach $D$ at time $t$. If $\pi(s)\ge l_n(s)$ for some $s\in[a,t)$, then (F1) gives $\pi(t)\ge l_n(t)>L$, which is impossible; so $\pi<l_n$ on $[a,t]$, and in the same way $\pi>r_n$ there. By continuity there is an integer $m$, depending only on $l_n$ and $r_n$, with $|l_n|,|r_n|\le m$ on $[a,v]$. Hence every witness of a first meeting point in $D$, restricted to $[a,t]$, lies in $K_m$, and the first meeting points in $D$ form a subset of $V(N_0\cap K_m)$. This set is almost surely finite, which proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The restriction of witnesses to $[a,t]$ is what lets one compact box serve every witness at once: for a fixed target $D$, a single random $m$ contains all relevant segments, so finiteness of each localized count suffices. An increasing union of the localized sets over $m$ could be infinite without the barrier step.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The script \texttt{code/check\_intensity.py} and its output \texttt{data/stationary\_intensity.tsv} in the repository of this paper check the primitive of the intensity against numerical quadrature.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by agents running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Further agents audited the proof independently and found no gap in the argument, and an agent running Anthropic's Claude wrote this text from those records. No proof assistant was used. The conjecture is due to Schertzer, Sun and Swart~\cite{SSS17}, and the facts about the Brownian net used here are due to Sun and Swart~\cite{SS08} and to Schertzer, Sun and Swart~\cite{SSS09}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{NRS10}
+C.~M.~Newman, K.~Ravishankar and E.~Schertzer,
+\emph{Marking $(1,2)$ points of the Brownian web and applications},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{46} (2010), 537--574. \url{https://doi.org/10.1214/09-AIHP325}
+
+\bibitem{SS08}
+R.~Sun and J.~M.~Swart,
+\emph{The Brownian net},
+Ann. Probab. \textbf{36} (2008), 1153--1208. \url{https://doi.org/10.1214/07-AOP357}
+
+\bibitem{SSS09}
+E.~Schertzer, R.~Sun and J.~M.~Swart,
+\emph{Special points of the Brownian net},
+Electron. J. Probab. \textbf{14} (2009), 805--864. \url{https://doi.org/10.1214/EJP.v14-641}
+
+\bibitem{SSS17}
+E.~Schertzer, R.~Sun and J.~M.~Swart,
+\emph{The Brownian web, the Brownian net, and their universality},
+in: Advances in Disordered Systems, Random Processes and Some Applications, Cambridge University Press, 2017, 270--368. \url{https://doi.org/10.1017/9781316403877.007}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
